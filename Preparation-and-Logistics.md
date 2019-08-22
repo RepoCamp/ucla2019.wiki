@@ -1,0 +1,30 @@
+## Location
+  * ROOM: West Electronic Classroom (WEC), 2nd floor, Room #23167 in the [Young Research Library (aka “YRL”)](http://map.ucla.edu/?u=true&k=false&id=280).
+  * CAMPUS MAP: [Google Map](http://goo.gl/maps/wjmWTAKhYU6T6ULYA) and [Campus Map](https://map.ucla.edu/?u=true&k=false&id=280)  
+  * DINING OPTIONS: [Menu](http://menu.dining.ucla.edu/Menus) and [Locations](https://map.ucla.edu/?u=true&l=6)
+  * WIFI SSID: UCLA_WEB | UCLA_WiFi
+
+## Schedule
+  * Camp will be held 9:00am - 5:00pm Monday through Thursday
+  * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday-Thursday before class
+
+## Connect
+  * Samvera Slack #repo-camp channel: https://samvera.slack.com/messages/repo-camp
+  * Request an invite: http://slack.samvera.org
+
+## Supplies
+Please bring the following items with you to the classroom
+* Your own laptop & power supply
+* Headphones or earbuds
+* Water bottle or travel mug
+
+## Pre-Class Homework  
+* You'll need a [GitHub](https://github.com) account to complete the collaborative development exercises. Please sign up if you don't already have an account. 
+* We will provide a VirtualBox VM with everything you need for development on the first day of class; however, if you have time please install current versions of [Virtualbox](https://www.virtualbox.org) and [Vagrant](https://www.vagrantup.com/downloads.html) ahead of time.  
+* You'll also need a text editor or IDE to edit your rails application.  We like [TextMate](https://macromates.com), [Atom](https://atom.io), [RubyMine](https://www.jetbrains.com/ruby/), but any good text editor you're comfortable with will do.  Syntax highlighting and code completion are nice features to have.  We even have friends who use [Emacs](https://www.gnu.org/software/emacs/) and [vim](https://www.vim.org)!
+* If you have never used Ruby, visit http://tryruby.org for an interactive tutorial.
+
+**NOTE:** We’ll also have plenty of time in class to help get you setup.  If you run into any problems, we’ll be there to help .  
+
+## Local Info
+[LA info here]
