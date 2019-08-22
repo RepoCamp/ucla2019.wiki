@@ -21,13 +21,14 @@ This guide assumes you are starting with the instance of Hyrax created in [Build
   `rails db:migrate`
 * Start the development environment servers:  
   `rails hydra:server`
-  >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server.
+  >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server. You will also need Redis running in the background.
 * Open a **new** terminal window -- yes, a **second** one! -- then login to the VM and change to the `ucla2019` directory  
   `# in a new terminal window`  
   `vagrant ssh`  
   `cd /vagrant/ucla2019`  
 * Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
-  `rails hyrax:default_admin_set:create`
+  `bundle exec rails hyrax:default_collection_types:create`
+  `bundle exec rails hyrax:default_admin_set:create`
 
 ## Steps
 
