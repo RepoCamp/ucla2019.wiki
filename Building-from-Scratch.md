@@ -93,4 +93,4 @@ This guide walks you through the steps to set up a template-generated instance o
 
 ## Sample Code
 
-To see the sample application at this stage, go to [ucla2019/tree/stack_walkthrough](../tree/walkthrough)
+To see the changes made during this lesson, go to [ucla2019/compare/template_build...walkthrough](../compare/template_build...walkthrough)
