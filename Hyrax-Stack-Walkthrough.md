@@ -27,7 +27,7 @@ This guide assumes you are starting with the instance of Hyrax created in [Build
   `vagrant ssh`  
   `cd /vagrant/ucla2019`  
 * Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
-  `bundle exec rails hyrax:default_collection_types:create`
+  `bundle exec rails hyrax:default_collection_types:create`</br>
   `bundle exec rails hyrax:default_admin_set:create`
 
 ## Steps
