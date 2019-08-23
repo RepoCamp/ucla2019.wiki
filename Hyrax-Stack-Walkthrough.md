@@ -1,5 +1,3 @@
-This guide assumes you are starting with the instance of Hyrax created in [Building from Scratch](Building-from-Scratch).
-
 ## Goals:
 
 * Understand the way an item in Hyrax
@@ -20,7 +18,12 @@ This guide assumes you are starting with the instance of Hyrax created in [Build
 * Run migrations:  
   `rails db:migrate`
 * Start the development environment servers:  
-  `rails hydra:server`
+  * 4 separate windows or tabs:
+    * `redis-server`
+    * `solr_wrapper`
+    * `fcrepo_wrapper`
+    * `rails server`
+
   >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server. You will also need Redis running in the background.
 * Open a **new** terminal window -- yes, a **second** one! -- then login to the VM and change to the `ucla2019` directory  
   `# in a new terminal window`  
@@ -76,7 +79,7 @@ You rarely see this in the real world...
 
     * **User Interface:** go to http://localhost:3000/concern/images/IDENTIFIER
     * **Code:** `i = Image.find(id)`
-    * **Fedora:** First find the work using the Rails console, the get a link to it using `i.uri`
+    * **Fedora:** First find the work using the Rails console, then get a link to it using `i.uri`
     * **Solr:** go to [http://localhost:8983/solr/#/hydra-development/query](http://localhost:8983/solr/#/hydra-development/query) enter `id:your_work_id_here` in the `q` field and click the "Execute Query" button
 
 ## Exercises

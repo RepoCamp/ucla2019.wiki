@@ -121,7 +121,7 @@ This time, we're not just going to look for whether our `year` field shows up in
   ```
   3. Run your test suite again and it should pass.
 
-**Note:** You can see [the changes we made in this section on github](/RepoCamp/UCLA2019/compare/lesson_7_start...finish_lesson_6).
+**Note:** You can see [the changes we made in this section on github](/RepoCamp/ucla2019/compare/lesson_7_start...finish_lesson_6).
 
 ### Pair exercise
 

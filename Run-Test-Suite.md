@@ -23,7 +23,7 @@ Look at the file in `lib/tasks/ci.rake`. What is it doing? What does CI mean?
 
 
 ## Run the test suite
-**Note** Stop your development solr and fedora instances first, so your vagrant box doesn't run out of memory. In the window where you ran `rake hydra:server`, enter `Ctrl+c`
+**Note** Stop your development solr and fedora instances first, so your vagrant box doesn't run out of memory. In each terminal window where you typed `solr_wrapper`, `fcrepo_wrapper`, and `rails s`, enter `Ctrl+c` 
 
 ### Option One: start servers as needed
 *This is useful with continuous integration (CI) services like [TravisCI](https://travis-ci.org)*

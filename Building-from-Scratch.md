@@ -69,25 +69,24 @@ This guide walks you through the steps to set up a template-generated instance o
 
 1. Add `fits.log` to your `ucla2019/.gitignore` file around line 19. This will be automatically generated once you begin uploading works to your repository.
 
-1. Start Redis, Solr, Fedora, and Web servers in a new terminal window. You'll want to leave these running in a separate window while you use your first terminal session for command-line exercises in the tutorials.
+1. Start Redis, Solr, Fedora, and Web servers, each in a new terminal window. You'll want to leave these running in separate windows while you use your first terminal session for command-line exercises in the tutorials.
     ```shell
     # after you open a new terminal window
     vagrant ssh
     ```
-    then, in the new terminal session after you ssh
+    then, in each the new terminal session after you ssh
     ```shell
     cd /vagrant/ucla2019
-    bundle exec rails hydra:server
+    solr_wrapper
     ```
-    >NOTE: alternatively you can start services individually and send them to the background:
-    >```
-    >cd /vagrant/ucla2019
-    >solr_wrapper &
-    >fcrepo_wrapper &
-    >rails server &
-    >```
-    Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers,
-    and type `exit` when you're done with the terminal window. You can now use your primary terminal window for the remaining exercises.
+    ```shell
+    cd /vagrant/ucla2019
+    solr_wrapper  
+    ```
+    ```shell
+    cd /vagrant/ucla2019
+    fcrepo_wrapper
+    ```
 
 1. Open a browser window and go to [`http://localhost:3000`](http://localhost:3000). You should be able to create an account and log in. Once you have logged in, go to [`http://localhost:3000/concern/images/new`](http://localhost:3000/concern/images/new). You should be able to submit a new Work object.
 

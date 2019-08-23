@@ -210,7 +210,7 @@ Now `rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
 
 
 **Note:**
-You can see [all the changes made during this exercise on the github repo](/RepoCamp/UCLA2019/compare/lesson_6_start.2...finish_lesson_6).
+You can see [all the changes made during this exercise on the github repo](/RepoCamp/ucla2019/compare/lesson_6_start.2...finish_lesson_6).
 
 ### Pair exercise
 

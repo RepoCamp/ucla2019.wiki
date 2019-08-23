@@ -12,11 +12,10 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
 
 ## Day One Morning - *MONDAY*
   * [RailsBridge Intro To Rails](http://docs.railsbridge.org/intro-to-rails/)
-  * [Initial Vagrant virtual machine setup](Initial-Vagrant-Setup)
+  * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 
 ## Day One Afternoon
-* [Building from Scratch](Building-from-Scratch)
-* [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
+  * [Initial Vagrant virtual machine setup](Initial-Vagrant-Setup)
 
 ## Day Two Morning - *TUESDAY*
   * [Run Test Suite](Run-Test-Suite)

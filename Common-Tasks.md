@@ -17,16 +17,18 @@
        Change your working directory:   
        `cd /vagrant/UCLA2019`
 
-* Start Solr, Fedora, and web servers **hydra:server**
-    1. Open a separate terminal and connect to a new ssh session where
-    you can leave the servers running (see the steps above)
-    1. Type `cd /vagrant/UCLA2019` to change directory to the root of your Rails application
-    1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
+* Start Solr, Fedora, and web servers
+    1. Open 3 separate terminal windows or tabs, and in each, connect to a new ssh session where you can leave the servers running (see the steps above)
+    1. In each terminal, `cd /vagrant/ucla2019` to change directory to the root of your Rails application
+    1. In each terminal, type:
+      * `solr_wrapper`
+      * `fcrepo_wrapper`
+      * `rails server`
 
 * Start Solr, Fedora servers for you test environment *hydra:test_server*
     1. Open a separate terminal and connect to a new ssh session where
     you can leave the servers running (see the steps above)
-    1. Type `cd /vagrant/UCLA2019` to change directory to the root of your Rails application
+    1. Type `cd /vagrant/ucla` to change directory to the root of your Rails application
     1. Type `rails hydra:test_server` to start Solr, Fedora, and the Web server
        >*ALTERNATE* Instead of leaving your test servers running using the command in 3.
        You can start your servers each time using `rails ci` and Solr and Fedora will start
