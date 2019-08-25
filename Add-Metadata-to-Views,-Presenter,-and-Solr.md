@@ -27,6 +27,10 @@ If you have changes in your current branch -- you can check on this via `git sta
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
 `git checkout add_new_metadata_field_1`
 
+### Start up test servers
+
+Same as in [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests).
+
 ## Add the field to the show view
 
 In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests), we added functionality for new fields when creating a new Image. For part two, we're going focus on displaying an Image.
@@ -63,7 +67,7 @@ In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests
   end
   ```
 
-  2. Run your test suite (`rails ci` or `rspec spec`). Everything should pass.
+  2. Run your test suite (`rspec spec` or `rspec spec/features/show_image_spec.rb`). Everything should pass.
 
 ### Add the new metadata field to your show feature
 
@@ -143,7 +147,7 @@ end
   ```
   3. Run your test (`rspec spec/presenters/hyrax/image_presenter_spec.rb`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:year).to(:solr_document) }`
-  4. Add this line to your image_presenter.rb file:
+  4. Add this line to your app/presenters/hyrax/image_presenter.rb file:
   ```ruby
     delegate :year, to: :solr_document
   ```
@@ -174,10 +178,10 @@ In order to use our custom presenter, our Image class has to know about it. Norm
 
 ### Check out working branch
 
-`git checkout lesson_6_mid`
+`git checkout add_new_metadata_field_2_mid`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout lesson_6_mid`
+`git checkout add_new_metadata_field_2_mid`
 ### Add a field to view partial and solr
 
 #### Add your field to the solr index
@@ -206,11 +210,11 @@ Now `rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
   ```
     <%= presenter.attribute_to_html(:year) %>
   ```
-  3. Run your test suite again (`rspec`) and your feature test should now pass
+  3. Run your test suite again (`rspec`) and your feature test should now pass (`rspec spec/features/show_image_spec.rb`)
 
 
 **Note:**
-You can see [all the changes made during this exercise on the github repo](/RepoCamp/ucla2019/compare/lesson_6_start.2...finish_lesson_6).
+You can see all the changes made during this exercise on the github repo [../compare/add_new_metadata_field_1...add_new_metadata_field_2_end](../compare/add_new_metadata_field_1...add_new_metadata_field_2_end).
 
 ### Pair exercise
 
