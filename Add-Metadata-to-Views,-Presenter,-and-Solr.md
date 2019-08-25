@@ -16,20 +16,20 @@
 
 If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):
 
- * `git checkout -b wip_lesson_6_start`
+ * `git checkout -b metadata_lesson_2_start`
  * `git add .`
  * `git commit -m 'checkpoint before beginning second metadata lesson'`
 
 ### Check out working branch
 
-`git checkout lesson_6_start.2`
+`git checkout add_new_metadata_field_1`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout lesson_6_start`
+`git checkout add_new_metadata_field_1`
 
 ## Add the field to the show view
 
-In part one of this tutorial, we added functionality for new fields when creating a new Image. For part two, we're going focus on displaying an Image.
+In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests), we added functionality for new fields when creating a new Image. For part two, we're going focus on displaying an Image.
 
 ### Add a Show feature test
 
