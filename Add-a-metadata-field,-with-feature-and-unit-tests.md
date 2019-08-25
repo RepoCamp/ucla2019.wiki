@@ -103,14 +103,14 @@ they are available. Because Fedora 4 stores content as linked data, we need both
 
 #### Add a new metadata field to our feature spec
 
-  1. Add these lines to `spec/features/create_image_spec.rb` after the copyright selection:
+  1. Add these lines to `spec/features/create_image_spec.rb` after the copyright selection (~line 54):
   ```ruby
   click_link("Additional fields")
   fill_in "Year", with: "2005"
   ```
   2. Run your test suite again. It will fail with the error:
   ```sh
-  $ rspec spec # or rails ci if you need to spin up test solr and fedora
+  $ rspec spec/features/create_image_spec.rb
 
   . . .
 
@@ -170,7 +170,7 @@ Whether the Image model has a year field.
 
   ```
 
-  4. Run your Image spec again. Now your unit test should pass. However, your feature test is still failing.
+  4. Run your Image spec again (`rspec spec/models/image_spec.rb`). Now your unit test should pass. However, your feature test (`rspec spec/features/create_image_spec.rb`) is still failing.
 
 #### Add a new metadata field to our form
 
@@ -212,3 +212,7 @@ Add an additional metadata field to the form. Be sure to include feature and uni
   * What makes a good ticket?
   * How do metadata decisions get made?
   * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
+
+### Sample Code
+
+To see the changes made during this lesson, go to [../compare/ci_setup...add_new_metadata_field_1](../compare/ci_setup...add_new_metadata_field_1)
