@@ -18,8 +18,7 @@
 * Run migrations:  
   `rails db:migrate`
 * Start the development environment servers:  
-  * 4 separate windows or tabs:
-    * `redis-server`
+  * 3 separate windows or tabs:
     * `solr_wrapper`
     * `fcrepo_wrapper`
     * `rails server`

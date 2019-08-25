@@ -19,16 +19,26 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ### Check out working branch
 
-`git checkout rspec_setup`
+`git checkout ci_setup`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout rspec_setup`
+`git checkout ci_setup`
+
+### Start test servers
+
+1.  start the test servers and keep them running (in virtual machine terminals, as appropriate):  
+`solr_wrapper --config config/solr_wrapper_test.yml`  
+`fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`  
+1. In your main terminal session, run your test suite  
+`rspec spec`
+1. You can run a single test like this  
+`rspec spec/models/image_spec.rb:6`
 
 ## Lesson
 
 ### Analyze a feature spec for adding a Work
 
-1. The Hyrax work generator creates a default feature test for each work type you create.  As part of the setup for this tutorial, we already [ran the generator to create an Image work type](Building-from-Scratch#steps) (see Step 10).  This feature test can be found in [`spec/features/create_image_spec.rb`](/RepoCamp/ucla2019/blob/ci_setup/spec/features/create_image_spec.rb). We've copied the most relevant part below:  
+1. The Hyrax work generator creates a default feature test for each work type you create.  As part of the setup for this tutorial, we already [ran the generator to create an Image work type](Building-from-Scratch#steps) (see Step 9).  This feature test can be found in [`spec/features/create_image_spec.rb`](/RepoCamp/ucla2019/blob/ci_setup/spec/features/create_image_spec.rb). We've copied the most relevant part below:  
 
     ```rails
     scenario do
@@ -71,7 +81,7 @@ If you have changes in your current branch -- you can check on this via `git sta
 1. This feature test interacts with the browser. Try to complete each step of the feature test manually in your browser. Do you think this test should pass?
 1. Run your test suite:
     ```bash
-    rails ci
+    rspec spec
     ```
     OR
     Run your feature test all by itself:  
