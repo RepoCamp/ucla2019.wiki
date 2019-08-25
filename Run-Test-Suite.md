@@ -5,7 +5,23 @@
 
 ## Lesson Setup
 
-If you are completing the lessons in order during the workshop, your system should be all ready.  If you're completing this lesson on it's own, please complete the same [Lesson Setup](Hyrax-Stack-Walkthrough#lesson-setup) as the previous lesson.
+### (OPTIONAL) Save your current changes
+
+If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
+   ```bash
+   git checkout -b work_in_progress
+   git add .
+   git commit -m 'checkpoint before beginning first metadata lesson'
+   ```
+
+### Check out working branch
+
+`git checkout ci_setup`  
+If you're interested in the changes made to set up for this lesson from the state of the repository at the end of the "Hyrax Stack Walkthrough" lesson, see [../compare/walkthrough...ci_setup](../compare/walkthrough...ci_setup)
+
+> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
+`git checkout ci_setup`
+
 
 ## Set up RSpec
 
@@ -23,7 +39,7 @@ Look at the file in `lib/tasks/ci.rake`. What is it doing? What does CI mean?
 
 
 ## Run the test suite
-**Note** Stop your development solr and fedora instances first, so your vagrant box doesn't run out of memory. In each terminal window where you typed `solr_wrapper`, `fcrepo_wrapper`, and `rails s`, enter `Ctrl+c` 
+**Note** Stop your development solr and fedora instances first, so your vagrant box doesn't run out of memory. In each terminal window where you typed `solr_wrapper`, `fcrepo_wrapper`, and `rails s`, enter `Ctrl+c`
 
 ### Option One: start servers as needed
 *This is useful with continuous integration (CI) services like [TravisCI](https://travis-ci.org)*
@@ -33,7 +49,8 @@ Look at the file in `lib/tasks/ci.rake`. What is it doing? What does CI mean?
 ### Option Two: keep test servers running in the background
 *This is useful if you want to run single tests, or run tests often and don't want the overhead of starting Solr and Fedora each time*
 1. In a new terminal session, start the test servers and keep them running:  
-`rake hydra:test_server`
+`solr_wrapper --config config/solr_wrapper_test.yml`  
+`fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`  
 1. In your main terminal session, run your test suite  
 `rspec spec`
 1. You can run a single test like this  
