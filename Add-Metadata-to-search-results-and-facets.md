@@ -72,14 +72,13 @@ You might be able to guess by now, the first thing we'll do is write a feature s
     end
   end
   ```
-  2. Run your test suite. (`rspec spec/features/search_image_spec.rb`) Everything should pass. This feature spec describes the
-  search functionality as it currently exists.
-  3. Edit `search_work_spec.rb` and add a line to check for your new metadata field,
+  2. Run your feature test (`rspec spec/features/search_image_spec.rb`). Everything should pass. This feature spec describes the search functionality as it currently exists.
+  3. Edit `spec/features/search_image_spec.rb` and add a line to check for your new metadata field,
   like this:
   ```ruby
     expect(page).to have_content image.year.first
   ```
-  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content image.year.first`
+  4. Run your feature test again (`rspec spec/features/search_image_spec.rb`). That test should now fail with the message `Failure/Error: expect(page).to have_content image.year.first`
 
 #### Add our metadata field to Blacklight config
 
@@ -90,7 +89,7 @@ fields are being displayed in the search results, we have to update the applicat
   ```ruby
     config.add_index_field solr_name("year", :stored_searchable), label: "Year"
   ```
-  2. Run your test suite again, and your search feature should now pass.
+  2. Run your feature test again, and your search feature should now pass.
 
 ## Make a field facetable
 ### Edit the search feature spec
@@ -123,9 +122,9 @@ This time, we're not just going to look for whether our `year` field shows up in
   ```ruby
   config.add_facet_field solr_name("year", :facetable), label: "Year", limit: 5
   ```
-  3. Run your test suite again and it should pass.
+  3. Run your feature test again and it should pass.
 
-**Note:** You can see [the changes we made in this section on github](/RepoCamp/ucla2019/compare/lesson_7_start...finish_lesson_6).
+**Note:** You can see [the changes we made in this section on github](../compare/add_new_metadata_field_2_end...add_new_metadata_field_3).
 
 ### Pair exercise
 
