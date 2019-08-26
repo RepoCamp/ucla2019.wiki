@@ -14,16 +14,20 @@
 
 If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):
 
- * `git checkout -b wip_lesson_7_start`
+ * `git checkout -b wip_metadata_3_start`
  * `git add .`
  * `git commit -m 'checkpoint before beginning third metadata lesson'`
 
 ### Check out working branch
 
-`git checkout lesson_7_start`
+`git checkout add_new_metadata_field_2_end`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout lesson_7_start`
+`git checkout add_new_metadata_field_2_end`
+
+### Be sure your Solr and Fedora test servers are running
+
+See lesson setup for [first metadata lesson](Add-a-metadata-field,-with-feature-and-unit-tests.md#Start-test-servers)
 
 ## Add field to search results
 
@@ -68,7 +72,7 @@ You might be able to guess by now, the first thing we'll do is write a feature s
     end
   end
   ```
-  2. Run your test suite. Everything should pass. This feature spec describes the
+  2. Run your test suite. (`rspec spec/features/search_image_spec.rb`) Everything should pass. This feature spec describes the
   search functionality as it currently exists.
   3. Edit `search_work_spec.rb` and add a line to check for your new metadata field,
   like this:
