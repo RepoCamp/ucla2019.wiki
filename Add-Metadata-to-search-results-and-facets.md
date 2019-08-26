@@ -27,7 +27,7 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ### Be sure your Solr and Fedora test servers are running
 
-See lesson setup for [first metadata lesson](Add-a-metadata-field,-with-feature-and-unit-tests.md#Start-test-servers)
+See lesson setup for [the first metadata lesson](Add-a-metadata-field,-with-feature-and-unit-tests#start-test-servers)
 
 ## Add field to search results
 
