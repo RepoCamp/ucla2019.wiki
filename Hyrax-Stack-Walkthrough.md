@@ -24,7 +24,7 @@
     * `rails server`
 
   >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server. You will also need Redis running in the background.
-* Open a **new** terminal window -- yes, a **second** one! -- then login to the VM and change to the `ucla2019` directory  
+* Open a **new** terminal window -- yes, **another** one! -- then login to the VM and change to the `ucla2019` directory  
   `# in a new terminal window`  
   `vagrant ssh`  
   `cd /vagrant/ucla2019`  
