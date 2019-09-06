@@ -8,7 +8,7 @@ docker-compose up
 ```
     Rails will be running on port 3000.
 
-2. To run the specs:
+2. To run the test suite ("specs"), leave the processes running that you started with `docker-compose up` and open a new terminal window, then run:
 ```sh
 docker-compose run web rspec
 ```
