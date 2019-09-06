@@ -156,7 +156,7 @@ In order to use our custom presenter, our Image class has to know about it. Norm
     self.show_presenter = Hyrax::ImagePresenter
   ```
 
-### **OH NO!** Run your test suite again,
+### **Hurray! Failure! Just what we wanted!**
 
 ```
      Failure/Error: delegate :year, to: :solr_document
