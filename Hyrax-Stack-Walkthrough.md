@@ -9,18 +9,16 @@
 ## Lesson Setup
 
 * Go to the place on your local system where you cloned the ucla2019 code repository and check out the `walkthrough` branch: `git checkout walkthrough`
-* If you're running from the Docker image
-  `docker-compose run web rails db:setup  
-  docker-compose up`
-* For all the following commands, if running from the Docker image, you will need to include `docker-compose run web`. If running independently from Docker, omit the `docker-compose run web` portion.
-* Update dependencies:  
-  `docker-compose run web bundle install`
-* Run migrations:  
-  `docker-compose run web rails db:migrate`
+* Give yourself a bash shell on the docker instance: `docker-compose run web bash`
+* The following commands are to be run on that bash shell:
+    * Update dependencies:  
+      `bundle install`
+    * Run migrations:  
+      `rails db:migrate`
 
-* Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
-  `docker-compose run web rails hyrax:default_collection_types:create`  
-  `docker-compose run web rails hyrax:default_admin_set:create`
+    * Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
+      `rails hyrax:default_collection_types:create`  
+      `rails hyrax:default_admin_set:create`
 
 ## Steps
 
