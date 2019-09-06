@@ -50,9 +50,7 @@ Look at the file in `lib/tasks/ci.rake`. What is it doing? What does CI mean?
 
 ### Option Two: start servers as needed
 *This is useful with continuous integration (CI) services like [TravisCI](https://travis-ci.org)*
-1. Run the CI task. You should see a passing test suite:   
-`docker-compose run web rails ci` # Note - if you already have your test servers running, using this command will crash them. You can recover by running `solr_wrapper --config config/solr_wrapper_test.yml clean` and trying `docker-compose run web rails ci` again.
-
+We won't be doing this one in class. We are instead relying on docker to keep test instances of solr and fedora running for us.
 
 ## For discussion
 
