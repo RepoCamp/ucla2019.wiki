@@ -3,7 +3,7 @@
 LESSONS
 ----
 1. [RailsBridge Intro To Rails](http://docs.railsbridge.org/intro-to-rails/)
-1. [Initial Vagrant Setup](Initial-Vagrant-Setup)
+1. [Initial Docker Setup](Initial-Docker-Setup)
 1. [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 1. [Run Test Suite](Run-Test-Suite)
 1. [New Metadata Field](Add-a-metadata-field,-with-feature-and-unit-tests)
@@ -17,6 +17,7 @@ REFERENCE
 1. [Preparation & Logistics ](Preparation-and-Logistics)
 1. [Common Tasks](Common-Tasks)
 1. [Daily Standup](Daily-Standup)
+1. [Initial Vagrant Setup](Initial-Vagrant-Setup) (*deprecated*)
 1. [Building from Scratch](Building-from-Scratch)
 1. [Additional Resources](Additional-Resources)
 1. [Building from Scratch](Building-from-Scratch)

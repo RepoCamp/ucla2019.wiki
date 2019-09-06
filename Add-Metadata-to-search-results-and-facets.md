@@ -72,13 +72,13 @@ You might be able to guess by now, the first thing we'll do is write a feature s
     end
   end
   ```
-  2. Run your feature test (`rspec spec/features/search_image_spec.rb`). Everything should pass. This feature spec describes the search functionality as it currently exists.
+  2. Run your feature test (`docker-compose run web rspec spec/features/search_image_spec.rb`). Everything should pass. This feature spec describes the search functionality as it currently exists.
   3. Edit `spec/features/search_image_spec.rb` and add a line to check for your new metadata field,
   like this:
   ```ruby
     expect(page).to have_content image.year.first
   ```
-  4. Run your feature test again (`rspec spec/features/search_image_spec.rb`). That test should now fail with the message `Failure/Error: expect(page).to have_content image.year.first`
+  4. Run your feature test again (`docker-compose run web rspec spec/features/search_image_spec.rb`). That test should now fail with the message `Failure/Error: expect(page).to have_content image.year.first`
 
 #### Add our metadata field to Blacklight config
 
@@ -101,7 +101,7 @@ This time, we're not just going to look for whether our `year` field shows up in
   expect(page).to have_xpath("//h3", text: "Creator")
   expect(page).to have_link(image.creator.first, class: "facet_select")
   ```
-  2. Run your feature test (`rspec spec/features/search_image_spec.rb`). Everything should pass. These lines describe functionality that already exists on your search results page.
+  2. Run your feature test (`docker-compose run web rspec spec/features/search_image_spec.rb`). Everything should pass. These lines describe functionality that already exists on your search results page.
   3. Now add a test for new behavior that doesn't exist yet:
   ```ruby
   expect(page).to have_xpath("//h3", text: "Year")

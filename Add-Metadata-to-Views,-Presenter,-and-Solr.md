@@ -67,21 +67,19 @@ In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests
   end
   ```
 
-  2. Run your test suite (`rspec spec` or `rspec spec/features/show_image_spec.rb`). Everything should pass.
+  2. Run your test suite (`docker-compose run web rspec spec` or `docker-compose run web rspec spec/features/show_image_spec.rb`). Everything should pass.
 
 ### Add the new metadata field to your show feature
 
-  1. Add your new metadata field to the show spec you just created. You'll need
-  to add it in three places:
+  1. Add your new metadata field to the show spec you just created. You'll need to add it in three places:
       1. As a let statement, where you define the value:
          `let(:year) { ['2010'] }`
       1. In the Image.create block: `year: year`
       1. In the expectations: `expect(page).to have_content image.year.first`
-  2. Run your test again (`rspec spec/features/show_image_spec.rb`). It should fail with the
+  2. Run your test again (`docker-compose run web rspec spec/features/show_image_spec.rb`). It should fail with the
   message `Failure/Error: expect(page).to have_content image.year.first`.
 
-This tells us that our test setup ran successfully (an Image was created with a year
-field) but the show page doesn't display that field yet.
+This tells us that our test setup ran successfully (an Image was created with a year field) but the show page doesn't display that field yet.
 
 ### Modify the presenter for our Image class
 
@@ -143,9 +141,8 @@ RSpec.describe Hyrax::ImagePresenter do
     presenter.year
   end
 end
-
   ```
-  3. Run your test (`rspec spec/presenters/hyrax/image_presenter_spec.rb`). It will fail with the message
+  3. Run your test (`docker-compose run web rspec spec/presenters/hyrax/image_presenter_spec.rb`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:year).to(:solr_document) }`
   4. Add this line to your app/presenters/hyrax/image_presenter.rb file:
   ```ruby
@@ -201,7 +198,7 @@ In order to use our custom presenter, our Image class has to know about it. Norm
       self[Solrizer.solr_name('year')]
     end
   ```
-Now `rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
+Now `docker-compose run web rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
 
 #### Add the field to the view partial
 
@@ -210,7 +207,7 @@ Now `rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
   ```
     <%= presenter.attribute_to_html(:year) %>
   ```
-  3. Run your test suite again (`rspec`) and your feature test should now pass (`rspec spec/features/show_image_spec.rb`)
+  3. Run your test suite again (`docker-compose run web rspec`) and your feature test should now pass (`docker-compose run web rspec spec/features/show_image_spec.rb`)
 
 
 **Note:**

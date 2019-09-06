@@ -1,63 +1,41 @@
-* Stop the VM if it's running
-    1. Find the terminal window where you started vagrant
-    1. Exit the VM if needed (i.e. if you have a `*vagrant@camper` prompt: `exit`
-    1. Type   
-       `vagrant halt`
+## Spin up servers
 
-* Start the VM if it's not running
-    1. Open a new terminal window on your host system
-    1. Change directory to the directory with `Vagrantfile` in it
-    1. Type   
-       `vagrant up`
-
-* Connect to the VM
-    1. From the directory with `Vagrantfile` in it on your host system, type  
-       `vagrant ssh`
-    1. For the tutorials here, you'll always want to run from the same directory.
-       Change your working directory:   
-       `cd /vagrant/UCLA2019`
-
-* Start Solr, Fedora, and web servers
-    1. Open 3 separate terminal windows or tabs, and in each, connect to a new ssh session where you can leave the servers running (see the steps above)
-    1. In each terminal, `cd /vagrant/ucla2019` to change directory to the root of your Rails application
-    1. In each terminal, type:
-      * `solr_wrapper`
-      * `fcrepo_wrapper`
-      * `rails server`
-
-* Start Solr, Fedora servers for you test environment *hydra:test_server*
-    1. Open a separate terminal and connect to a new ssh session where
-    you can leave the servers running (see the steps above)
-    1. Type `cd /vagrant/ucla` to change directory to the root of your Rails application
-    1. Type `rails hydra:test_server` to start Solr, Fedora, and the Web server
-       >*ALTERNATE* Instead of leaving your test servers running using the command in 3.
-       You can start your servers each time using `rails ci` and Solr and Fedora will start
-       before running the tests and then shut down automatically after the test suite has run
-
-* Editing files
-    1. This tutorial assumes that you run the examples within your virtual machine from the `/vagrant/UCLA2019` directory
-    1. The entire `/vagrant` directory in your virtual machine (guest) is shared to your laptop (host),
-       so you can use your favorite [editor or IDE](Additional-Resources#editors-and-integrated-development-environments-tools)
-       to edit files easily at `path-you-copied-to-on-your-host-system/vagrant/UCLA2019`
-    1. Inside the guest machine, you can also use common Linux editors like `vim` and `nano` to edit files.
+* Start Solr, Fedora, and Rails servers
+    1. Type `cd /ucla2019` to change directory to the root of your Rails application
+    1. Type `docker-compose run web rails db:setup`
+    1. Type `docker-compose up`
 
 * Start a Rails console
-    1. Make sure you're connected to the VM
-    1. Type `cd /vagrant/UCLA2019` to change directory to the root of your Rails application
-    1. Type `rails console` to enter the console (or `rails c` for shorthand)
+    1. Type `cd /ucla2019` to change directory to the root of your Rails application
+    1. Type `docker-compose run web rails console` to enter the console (or `rails c` for shorthand)
     1. Type `exit` when you're done to return to the command line
+
+## Common error fixes
 
 * Fix Solr if you get an error like `ERROR: Core 'hydra-test' already exists!`
     1. Clear the test solr instance using `rm -rf tmp/solr-test/server/solr/hydra-test`
     1. *ALTERNATE* Try `solr_wrapper --config config/solr_wrapper_test.yml clean`
     1. Try `rails ci` again and things should work; if not, *ask for help*!
 
-* Wipe out everything and start over
-    1. On your host system, open a terminal window and switch to your vagrant directory
-    `cd [path-on-your-local-system]/vagrant`
-    1. Kill the Vagrant virtual machine
-    `vagrant destroy` - *answer 'y' when prompted*
-    1. *OPTIONAL WITH FIRE*
-    Remove the base virtual machine
-    `vagrant box remove --all camper`
-    1. Follow the [Initial Vagrant Setup](Initial-Vagrant-Setup) instructions again
+* Re-set Repository (without re-pulling code)
+    1. Keep servers running
+    1. In a rails console (`docker-compose run web rails console`)
+        * Clean out Fedora
+        ```
+        require 'active_fedora/cleaner'  
+        ActiveFedora::Cleaner.clean!
+        ```
+        * Clean out Solr
+        ```
+        Blacklight.default_index.connection.delete_by_query("*:*"); Blacklight.default_index.connection.commit
+        ```
+    1. On the command line `docker-compose run web bundle exec rake db:reset`
+    1. On the command line,
+        * Standard new repo set-up
+        ```
+        docker-compose run web bundle install
+        docker-compose run web rails db:migrate
+        docker-compose up
+        docker-compose run web rails hyrax:default_collection_types:create
+        docker-compose run web rails hyrax:default_admin_set:create
+        ```

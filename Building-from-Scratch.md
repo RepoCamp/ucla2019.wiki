@@ -2,24 +2,12 @@ This guide walks you through the steps to set up a template-generated instance o
 
 ## Goals:
 
-* Start a vagrant-based virtual machine
 * Set up a Hyrax-based Rails application
 * Start Solr, Fedora, and Web servers
 * Be able to log into a local Hyrax instance and submit a work
 
-### Prerequisites
-
-* Recent version of VirtualBox installed
-* Recent version of Vagrant installed
-* A [Vagrantfile](http://camp.curationexperts.com/Vagrantfile) which loads a VM pre-loaded with the Hyrax prerequisites
-
 ## Steps
 
-1. Start your VM using `vagrant up` and connect with `vagrant ssh`.
-1. Navigate to your working directory - `/vagrant` will give you a VM-mounted instance of the directory from which you started vagrant
-    ```shell
-    cd /vagrant
-    ```
 1. Generate a Hyrax application using the basic application template
     ```shell
     rails _5.1.7_ new ucla2019 -m https://raw.githubusercontent.com/samvera/hyrax/v3.0.0.pre.beta1/template.rb
@@ -70,21 +58,18 @@ This guide walks you through the steps to set up a template-generated instance o
 1. Add `fits.log` to your `ucla2019/.gitignore` file around line 19. This will be automatically generated once you begin uploading works to your repository.
 
 1. Start Redis, Solr, Fedora, and Web servers, each in a new terminal window. You'll want to leave these running in separate windows while you use your first terminal session for command-line exercises in the tutorials.
+
+    In each new terminal session
     ```shell
-    # after you open a new terminal window
-    vagrant ssh
-    ```
-    then, in each the new terminal session after you ssh
-    ```shell
-    cd /vagrant/ucla2019
+    cd /ucla2019
     solr_wrapper
     ```
     ```shell
-    cd /vagrant/ucla2019
+    cd /ucla2019
     solr_wrapper  
     ```
     ```shell
-    cd /vagrant/ucla2019
+    cd /ucla2019
     fcrepo_wrapper
     ```
 

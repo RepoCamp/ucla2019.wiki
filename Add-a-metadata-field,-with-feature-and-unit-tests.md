@@ -26,13 +26,12 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ### Start test servers
 
-1.  start the test servers and keep them running (in virtual machine terminals, as appropriate):  
-`solr_wrapper --config config/solr_wrapper_test.yml`  
-`fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`  
+1. Start the development and test servers and keep them running:  
+`docker-compose up`
 1. In your main terminal session, run your test suite  
-`rspec spec`
+`docker-compose run web rspec spec`
 1. You can run a single test like this  
-`rspec spec/models/image_spec.rb:6`
+`docker-compose run web rspec spec/models/image_spec.rb:6`
 
 ## Lesson
 
@@ -81,20 +80,17 @@ If you have changes in your current branch -- you can check on this via `git sta
 1. This feature test interacts with the browser. Try to complete each step of the feature test manually in your browser. Do you think this test should pass?
 1. Run your test suite:
     ```bash
-    rspec spec
+    docker-compose run web rspec spec
     ```
     OR
     Run your feature test all by itself:  
     ```bash
-    rspec spec/features/create_image_spec.rb
+    docker-compose run web rspec spec/features/create_image_spec.rb
     ```
 
 ### Add a metadata field
 
-An Image, in addition to title, creator, keyword, and the metadata fields that are common
-to all Hyrax objects, also has some Image specific metadata we'd like to track. For our image,
-we want to save the year, size (original physical dimensions), and latitude and longitude if
-they are available. Because Fedora 4 stores content as linked data, we need both the name of the field we want to add, and the linked data predicate we want to use to store it. In this example, we're going to add:
+An Image, in addition to title, creator, keyword, and the metadata fields that are common to all Hyrax objects, also has some Image specific metadata we'd like to track. For our image, we want to save the year, size (original physical dimensions), and latitude and longitude if they are available. Because Fedora 4 stores content as linked data, we need both the name of the field we want to add, and the linked data predicate we want to use to store it. In this example, we're going to add:
 
   * year: http://www.europeana.eu/schemas/edm/year (RDF::Vocab::EDM.year)
   * extent: http://purl.org/dc/terms/extent (RDF::Vocab::DC.extent)
@@ -161,16 +157,14 @@ Whether the Image model has a year field.
     end
   ```
 
-  2. Run your Image spec again (`rspec spec/models/image_spec.rb`) . Now you have three failing tests! Our unit tests are
-  failing with an error something like `NoMethodError: undefined method 'year'`  
+  2. Run your Image spec again (`docker-compose run web rspec spec/models/image_spec.rb`) . Now you have three failing tests! Our unit tests are failing with an error something like `NoMethodError: undefined method 'year'`  
 
   3. Edit `app/models/image.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
   ```ruby
   property :year, predicate: "http://www.europeana.eu/schemas/edm/year"
-
   ```
 
-  4. Run your Image spec again (`rspec spec/models/image_spec.rb`). Now your unit test should pass. However, your feature test (`rspec spec/features/create_image_spec.rb`) is still failing.
+  4. Run your Image spec again (`docker-compose run web rspec spec/models/image_spec.rb`). Now your unit test should pass. However, your feature test (`docker-compose run web rspec spec/features/create_image_spec.rb`) is still failing.
 
 #### Add a new metadata field to our form
 
@@ -196,7 +190,7 @@ At this point, our Image model has the field we want to add but that field isn't
   ```ruby
   self.terms += [:year]
   ```
-  4. Run your test suite again (`rspec spec`) and all your tests, including your feature test, should now pass.
+  4. Run your test suite again (`docker-compose run web rspec spec`) and all your tests, including your feature test, should now pass.
 
 ### Pair exercise (time allowing)
 

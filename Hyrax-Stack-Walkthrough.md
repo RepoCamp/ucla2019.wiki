@@ -8,29 +8,20 @@
 
 ## Lesson Setup
 
-* If you're running in a VM, connect to the virtual machine then change to the `/vagrant` directory   
-  `vagrant ssh`     
-  `cd /vagrant`
 * Clone this repository and check out the lesson:  
   `git clone -b walkthrough https://github.com/RepoCamp/ucla2019.git && cd ucla2019`
+* If you're running from the Docker image
+  `docker-compose run web rails db:setup  
+  docker-compose up`
+* For all the following commands, if running from the Docker image, you will need to include `docker-compose run web`. If running independently from Docker, omit the `docker-compose run web` portion.
 * Update dependencies:  
-  `bundle install`
+  `docker-compose run web bundle install`
 * Run migrations:  
-  `rails db:migrate`
-* Start the development environment servers:  
-  * 3 separate windows or tabs:
-    * `solr_wrapper`
-    * `fcrepo_wrapper`
-    * `rails server`
+  `docker-compose run web rails db:migrate`
 
-  >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server. You will also need Redis running in the background.
-* Open a **new** terminal window -- yes, **another** one! -- then login to the VM and change to the `ucla2019` directory  
-  `# in a new terminal window`  
-  `vagrant ssh`  
-  `cd /vagrant/ucla2019`  
 * Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
-  `bundle exec rails hyrax:default_collection_types:create`  
-  `bundle exec rails hyrax:default_admin_set:create`
+  `docker-compose run web rails hyrax:default_collection_types:create`  
+  `docker-compose run web rails hyrax:default_admin_set:create`
 
 ## Steps
 
@@ -42,8 +33,8 @@ You rarely see this in the real world...
         *both should return 0*
     * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)
         *check the number of children - what does it look like they are?*
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)
-        *note the document counts under "Statistics" - what shows up when you [search Solr](http://localhost:8983/solr/hydra-development/select?indent=on&q=*:*&wt=json)?*
+    * **Solr:** go to [http://localhost:8983/solr/#/ucla2019](http://localhost:8983/solr/#/ucla2019)
+        *note the document counts under "Statistics" - what shows up when you [search Solr](http://localhost:8983/solr/ucla2019/select?indent=on&q=*:*&wt=json)?*
 
 1. Set up a user and create a work using the **User Interface**
     1. Go to [http://localhost:3000](http://localhost:3000), click on the
@@ -58,7 +49,6 @@ You rarely see this in the real world...
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Click on the `Files` tab
     1. Click on the **+ Add Files** button and select a file to upload
-       *NOTE: if you copied files from a thumb-drive, there are sample files to use in your `tutorial/vagrant/samples-assets` folder*
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Click the checkbox for the deposit agreement and click the **SAVE** button
     1. Wait a second and take a look at your new Work!
@@ -70,7 +60,7 @@ You rarely see this in the real world...
         *you now have 1 work and no collections*
     * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)
         *note the number of new children in this container - can you figure out what any of them are?*
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)
+    * **Solr:** go to [http://localhost:8983/solr/#/ucla2019](http://localhost:8983/solr/#/ucla2019)
         *check whether the document counts under "Statistics" has changed*
 
 1. Find a work by its identifier
@@ -79,7 +69,8 @@ You rarely see this in the real world...
     * **User Interface:** go to http://localhost:3000/concern/images/IDENTIFIER
     * **Code:** `i = Image.find(id)`
     * **Fedora:** First find the work using the Rails console, then get a link to it using `i.uri`
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development/query](http://localhost:8983/solr/#/hydra-development/query) enter `id:your_work_id_here` in the `q` field and click the "Execute Query" button
+    *HINT* Because we are using a docker-compose file, the console is giving us the within-container uri. In order to access it on your browser, you will need to change the beginning of the uri to `http://localhost:8984/rest/dev`...
+    * **Solr:** go to [http://localhost:8983/solr/#/ucla2019/query](http://localhost:8983/solr/#/ucla2019/query) enter `id:your_work_id_here` in the `q` field and click the "Execute Query" button
 
 ## Exercises
 1. Add an optional field using the **User Interface**
@@ -116,6 +107,7 @@ Also see: [https://github.com/no-reply/sufia-profile/blob/master/profile.md](htt
     * What does the collection look like now in **Fedora**?
     * What does the collection look like now in **Solr**?
     * What does the Work look like in **Solr**?
+*HINT* If the file does not initially attach, check the url and the position of `?locale=en` and remove and refresh if necessary.
 
 1. Attach an image to a Work using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the Rails console (**NOTE**: the `#files` method may be called on a `FileSet` instance)
     1. Find the original `file_name`
