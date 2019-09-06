@@ -37,21 +37,21 @@ You rarely see this in the real world...
         *note the document counts under "Statistics" - what shows up when you [search Solr](http://localhost:8983/solr/ucla2019/select?indent=on&q=*:*&wt=json)?*
 
 1. Set up a user and create a work using the **User Interface**
-    1. Go to [http://localhost:3000](http://localhost:3000), click on the
+    * Go to [http://localhost:3000](http://localhost:3000), click on the
        [`Login` link](http://localhost:3000/users/sign_in?locale=en) in the upper right-hand corner
-    1. If you haven't created a user yet, click the [`Sign up` link](http://localhost:3000/users/sign_up?locale=en)
+    * If you haven't created a user yet, click the [`Sign up` link](http://localhost:3000/users/sign_up?locale=en)
        just below the login button
-    1. Enter your chosen e-mail and password
-    1. From your [Dashboard](http://localhost:3000/dashboard?locale=en), click on the [`Works` link](http://localhost:3000/dashboard/my/works?locale=en) in the left-hand navigation bar
-    1. Click on the [`Add new work` button](http://localhost:3000/concern/images/new?locale=en) to add a new item to the repository
+    * Enter your chosen e-mail and password
+    * From your [Dashboard](http://localhost:3000/dashboard?locale=en), click on the [`Works` link](http://localhost:3000/dashboard/my/works?locale=en) in the left-hand navigation bar
+    * Click on the [`Add new work` button](http://localhost:3000/concern/images/new?locale=en) to add a new item to the repository
        *Notice the Requirements section in the* **SAVE WORK** *panel*
-    1. Fill out the fields marked with blue `required` labels
+    * Fill out the fields marked with blue `required` labels
        *Notice the Requirements section in the* **SAVE WORK** *panel*
-    1. Click on the `Files` tab
-    1. Click on the **+ Add Files** button and select a file to upload
+    * Click on the `Files` tab
+    * Click on the **+ Add Files** button and select a file to upload
        *Notice the Requirements section in the* **SAVE WORK** *panel*
-    1. Click the checkbox for the deposit agreement and click the **SAVE** button
-    1. Wait a second and take a look at your new Work!
+    * Click the checkbox for the deposit agreement and click the **SAVE** button
+    * Wait a second and take a look at your new Work!
 
 1. Now that you have something in your repository, let's take a look at it
     * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon
@@ -110,8 +110,8 @@ Also see: [https://github.com/no-reply/sufia-profile/blob/master/profile.md](htt
 *HINT* If the file does not initially attach, check the url and the position of `?locale=en` and remove and refresh if necessary.
 
 1. Attach an image to a Work using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the Rails console (**NOTE**: the `#files` method may be called on a `FileSet` instance)
-    1. Find the original `file_name`
-    1. Display the `width`, `height`, `color_space`, `profile_name`, `size`, `mime_type`, `fits_version`
-    1. Inspect the content
-    1. Show predicate mappings inherited from `Hydra::Works::Characterization::ImageSchema`
+    * Find the original `file_name`
+    * Display the `width`, `height`, `color_space`, `profile_name`, `size`, `mime_type`, `fits_version`
+    * Inspect the content
+    * Show predicate mappings inherited from `Hydra::Works::Characterization::ImageSchema`
     https://github.com/samvera/hydra-works/blob/master/lib/hydra/works/characterization/schema/image_schema.rb
