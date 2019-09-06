@@ -1,4 +1,4 @@
-## Running with Docker Compose
+0. If you haven't yet, install [docker](https://docs.docker.com/install/).
 
 1. Clone the ucla2019 github repo and cd to that location: 
    * `git clone https://github.com/RepoCamp/ucla2019.git`
