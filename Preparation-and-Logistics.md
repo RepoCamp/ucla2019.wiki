@@ -27,4 +27,12 @@ Please bring the following items with you to the classroom
 **NOTE:** We’ll also have plenty of time in class to help get you setup.  If you run into any problems, we’ll be there to help .  
 
 ## Local Info
-[LA info here]
+There's plenty to do around UCLA, right on campus, there's
+* A [sculpture garden](https://hammer.ucla.edu/collections/franklin-d-murphy-sculpture-garden/)
+* A [botanical garden](https://www.botgard.ucla.edu)
+* A [cultural heritage museum](https://www.fowler.ucla.edu)
+* A [planetarium](http://www.astro.ucla.edu/planetarium/)
+* An [art museum](https://hammer.ucla.edu) (ok, it's a few blocks off campus)
+
+
+And there's lots to explore right off campus in Westwood Village including the historic [Fox Theater](https://en.wikipedia.org/wiki/Fox_Theater,_Westwood_Village) and the [Geffen Playhouse](https://geffenplayhouse.org)!
