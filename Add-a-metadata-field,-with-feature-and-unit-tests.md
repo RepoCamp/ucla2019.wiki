@@ -209,4 +209,4 @@ Add an additional metadata field to the form. Be sure to include feature and uni
 
 ### Sample Code
 
-To see the changes made during this lesson, go to [../compare/ci_setup...add_new_metadata_field_1](../compare/ci_setup...add_new_metadata_field_1)
+To see the changes made during this lesson, go to [../compare/ci_setup...add_new_metadata_field_1](https://github.com/RepoCamp/ucla2019/commit/05c10b3665d1549dbc54e855dca0c785f956b96a)

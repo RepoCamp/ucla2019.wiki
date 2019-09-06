@@ -78,3 +78,4 @@ This guide walks you through the steps to set up a template-generated instance o
 ## Sample Code
 
 To see the changes made during this lesson, go to [../compare/template_build...walkthrough](../compare/template_build...walkthrough)
+*Note*: This also includes the changes added to be able to deploy using Docker.

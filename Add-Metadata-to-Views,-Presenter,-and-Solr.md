@@ -211,7 +211,7 @@ Now `docker-compose run web rspec spec/presenters/hyrax/image_presenter_spec.rb`
 
 
 **Note:**
-You can see all the changes made during this exercise on the github repo [../compare/add_new_metadata_field_1...add_new_metadata_field_2_end](../compare/add_new_metadata_field_1...add_new_metadata_field_2_end).
+You can see all the changes made during this exercise on the github repo [beginning to midpoint](https://github.com/RepoCamp/ucla2019/commit/01222dfd8fc80e107c62a669b7c98f6596d7e23f) and [midpoint to end](https://github.com/RepoCamp/ucla2019/commit/59ae2cb30043840781d864467f2cce86f60628bf).
 
 ### Pair exercise
 

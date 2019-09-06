@@ -124,7 +124,7 @@ This time, we're not just going to look for whether our `year` field shows up in
   ```
   3. Run your feature test again and it should pass.
 
-**Note:** You can see [the changes we made in this section on github](../compare/add_new_metadata_field_2_end...add_new_metadata_field_3).
+**Note:** You can see [the changes we made in this section on github](https://github.com/RepoCamp/ucla2019/commit/aab180397c587896657b95e2c6bddf78d0e42fb0).
 
 ### Pair exercise
 

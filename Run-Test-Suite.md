@@ -17,7 +17,7 @@ If you have changes in your current branch -- you can check on this via `git sta
 ### Check out working branch
 
 `git checkout ci_setup`  
-If you're interested in the changes made to set up for this lesson from the state of the repository at the end of the "Hyrax Stack Walkthrough" lesson, see [../compare/walkthrough...ci_setup](../compare/walkthrough...ci_setup)
+If you're interested in the changes made to set up for this lesson from the state of the repository at the end of the "Hyrax Stack Walkthrough" lesson, see [this commit](https://github.com/RepoCamp/ucla2019/commit/fbd3d44276ac73d2fbb3d63e323c2e4af94e29ec).
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
 `git checkout ci_setup`
