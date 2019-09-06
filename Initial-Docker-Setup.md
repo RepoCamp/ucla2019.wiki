@@ -10,7 +10,7 @@
 docker-compose run web rails db:setup
 docker-compose up
 ```
-    Rails will be running on port 3000.
+    Rails will be running on port 3000. Open a web browser and go to `http://localhost:3000` and you should see a copy of the Hyrax application we'll be using for camp this week.
 
 3. To run the test suite ("specs"), leave the processes running that you started with `docker-compose up` and open a new terminal window, then run:
 ```sh
