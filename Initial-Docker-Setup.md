@@ -8,18 +8,16 @@ docker-compose up
 ```
     Rails will be running on port 3000.
 
-1. To run the specs:
+2. To run the specs:
 ```sh
 docker-compose run web rspec
 ```
-1. To use byebug:
-
+3. To use byebug:
   * After hitting the byebug in your code, run docker ps to get the id for the web container. Copy that id and then run:
-
 ```sh
 docker attach 943094304
 ```
   * Hit enter and you'll be in the byebug.
 
-1. You'll find the bundled gems in the `./bundle` folder. This
+4. You'll find the bundled gems in the `./bundle` folder. This
 folder is gitignored to avoid commiting it.
