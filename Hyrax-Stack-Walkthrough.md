@@ -8,8 +8,7 @@
 
 ## Lesson Setup
 
-* Clone this repository and check out the lesson:  
-  `git clone -b walkthrough https://github.com/RepoCamp/ucla2019.git && cd ucla2019`
+* Go to the place on your local system where you cloned the ucla2019 code repository and check out the `walkthrough` branch: `git checkout walkthrough`
 * If you're running from the Docker image
   `docker-compose run web rails db:setup  
   docker-compose up`
