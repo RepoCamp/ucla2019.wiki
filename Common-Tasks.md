@@ -40,11 +40,11 @@
         docker-compose run web rails hyrax:default_admin_set:create
         ```
 
-* Advanced topics
+## Advanced topics
 
 1. To use byebug:
   * After hitting the byebug in your code, run docker ps to get the id for the web container. Copy that id and then run:
-```sh
-docker attach 943094304
-```
+    ```sh
+      docker attach 943094304
+    ```
   * Hit enter and you'll be in the byebug.
