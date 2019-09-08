@@ -5,8 +5,8 @@
   * WIFI SSID: UCLA_WEB | UCLA_WiFi
 
 ## Schedule
-  * Camp will be held 9:00am - 4:30pm Monday through Thursday
-  * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday-Thursday before class
+  * Camp will be held 9:30am - 5:000pm Monday through Thursday
+  * Camp facilitators will hold office hours from 9:00am-9:30am Tuesday-Thursday before class
 
 ## Connect
   * Samvera Slack #repo-camp channel: https://samvera.slack.com/messages/repo-camp
