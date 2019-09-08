@@ -6,8 +6,8 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * CAMPUS MAP: [Google Map](http://goo.gl/maps/wjmWTAKhYU6T6ULYA) and [Campus Map](https://map.ucla.edu/?u=true&k=false&id=280)  
   * DINING OPTIONS: [Menu](http://menu.dining.ucla.edu/Menus) and [Locations](https://map.ucla.edu/?u=true&l=6)
   * WIFI SSID: UCLA_WEB | UCLA_WiFi
-  * Camp will be held 9:00am - 5:00pm Monday through Thursday
-  * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday-Thursday before class
+  * Camp will be held 9:30am - 5:00pm Monday through Thursday
+  * Camp facilitators will hold office hours from 9:00am-9:30am Tuesday-Thursday before class
   * We are committed to providing a welcoming, safe, and respectful environment for everyone, please review our [Code of Conduct](https://wiki.duraspace.org/display/samvera/Code+of+Conduct)
 
 ## Day One Morning - *MONDAY*
