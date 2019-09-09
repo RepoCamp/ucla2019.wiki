@@ -3,7 +3,7 @@
 LESSONS
 ----
 1. [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
-1. [RailsBridge Intro To Rails](http://docs.railsbridge.org/intro-to-rails/)
+1. [RailsBridge Intro To Rails](http://docs.railsbridgenyc.org/intro-to-rails/intro-to-rails/)
 1. [Run Test Suite](Run-Test-Suite)
 1. [New Metadata Field](Add-a-metadata-field,-with-feature-and-unit-tests)
 1. [Add Field to Views & Index](Add-Metadata-to-Views,-Presenter,-and-Solr)
