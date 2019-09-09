@@ -15,7 +15,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 
 ## Day One Afternoon
-  * [RailsBridge Intro To Rails](http://docs.railsbridge.org/intro-to-rails/)
+  * [RailsBridge Intro To Rails](http://docs.railsbridgenyc.org/intro-to-rails/getting_started)
 
 ## Day Two Morning - *TUESDAY*
   * [Run Test Suite](Run-Test-Suite)
