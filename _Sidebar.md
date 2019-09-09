@@ -18,4 +18,3 @@ REFERENCE
 1. [Daily Standup](Daily-Standup)
 1. [Building from Scratch](Building-from-Scratch)
 1. [Additional Resources](Additional-Resources)
-1. [Building from Scratch](Building-from-Scratch)
