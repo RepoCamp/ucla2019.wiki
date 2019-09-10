@@ -8,14 +8,11 @@
 
 ## Setup
 
-### Docker
-![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) If you're using Docker, make sure you've started your web-server and other containers.  If your application is already running at http://localhost:3000, you're good to go; otherwise, restart your docker containers:  
-`docker-compose up`  
-Keep this window open for the rest of the exercise to run the web, fedora, and solr containers.  
+If your continuing immediately from a previous exercise and the application is already running at http://localhost:3000, you're good to go; otherwise, restart the services that run your application:
 
-Then, in a new terminal window, open a connection to the web container where your application is running:  
-`docker-compose run web bash`  
-This will give you a prompt similar to `root@4f4c473cab70:/ucla2019#`.  When you're using Docker, all the commands below should be entered at the `root@...#` prompt instead of your local `$` prompt.
+![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) Open two separate terminal windows or tabs: in the first, start Fedora, Solr, and your Rails server.  In the second, open a Bash prompt to your rails server.  See [[Common (Docker) Tasks]] for detailed instructions.  When you're using Docker, all the commands below should be entered at the `root@...#` prompt in the Bash window instead of your local `$` prompt.
+
+![Local Development](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/laptop_icon_tiny.png?raw=true) If you're not running Docker, open three separate terminal windows.  In the first, launch your development servers using `rails hydra:server`; in the second, launch your test servers using `rails hydra:test_server`, use the final window to execute the commands below from the `$` prompt.
 
 ### (OPTIONAL) Save your current changes
    >If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
@@ -28,13 +25,9 @@ This will give you a prompt similar to `root@4f4c473cab70:/ucla2019#`.  When you
 `git checkout ci_setup`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you reset your git working tree by running:  
-`git reset --hard origin/ci_setup`
+>`git reset --hard origin/ci_setup`
 
-### Start test servers
-
-1. ![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) If you're using Docker the development and test servers are already running and you can skip to the next step; otherwise,  
-If you're running in your local development environment, start your test instance of Fedora and Solr using  
-`bundle exec rake hydra:test_server`
+### Run the test suite
 1. In your main terminal session, run your test suite  
 `rspec`
 1. You can run a single test like this  
