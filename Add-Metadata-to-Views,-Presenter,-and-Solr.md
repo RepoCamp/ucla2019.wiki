@@ -72,16 +72,16 @@ In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests
   1. Add your new metadata field to the show spec you just created. You'll need to add it in three places:
       1. As a let statement, where you define the value:
          `let(:year) { ['2010'] }`
-      1. In the Image.create block: `year: year`
+      1. In the Image.create block: `year: year,` *make sure each item in the list is separated with a comma*
       1. In the expectations: `expect(page).to have_content image.year.first`
-  2. Run your test again (`rspec spec/features/show_image_spec.rb`). It should fail with the
-  message `Failure/Error: expect(page).to have_content image.year.first`.
+  2. Run your test again (`rspec spec/features/show_image_spec.rb`).   
+     It should fail with the message `Failure/Error: expect(page).to have_content image.year.first`.
 
 This tells us that our test setup ran successfully (an Image was created with a year field) but the show page doesn't display that field yet.
 
 ### Modify the presenter for our Image class
 
-Recall that Rails uses an "MVC" or "model-view-controller" pattern. In addition to models, views, and controllers, we also have **presenters**, sometimes also referred to as a "Decorator" or "View-Model." The presenter is responsible for translating values from the model to a presentable form.
+Recall that Rails uses an "MVC" or "model-view-controller" pattern. In addition to models, views, and controllers, we also have **presenters**, sometimes also referred to as a "Decorator" or "View-Model." You may also be familiar with "View Helpers"; the limitation of view helper methods is that they are only available in the view portions of your code.  Presenters work very much like view helpers but can be invoked anywhere in your code, this is useful for example if you might want to use the same logic to reformat a field in an export method (not tied to a browser view) that you use in your web views. The presenter is responsible for translating values from the model to a presentable form.
 
 Example:
 ```
@@ -95,6 +95,15 @@ class BookPresenter
   def glitter_title
     '★' + @book.title + '☆'
   end
+
+  def title_case_title
+    @book.title.titleize
+  end
+
+  def initial_caps_title
+    @book.humanize
+  end
+
 end
 ```
 
@@ -103,7 +112,7 @@ end
 As always, we want to write our test first.
 
   1. Hyrax generated `app/presenters/hyrax/image_presenter.rb` and `spec/presenters/hyrax/image_presenter_spec.rb` for you when you created your Image work type. Open these files and take a look.
-  2. Edit `spec/presenters/hyrax/image_presenter_spec.rb`. It is only a stubbed spec right now.
+  2. Edit `spec/presenters/hyrax/image_presenter_spec.rb`. Hyrax initally generates an empty stubbed spec for us.  Replace that empty test with the test code here:
   ```ruby
   require 'rails_helper'
 
@@ -155,13 +164,12 @@ In order to use our custom presenter, our Image class has to know about it. Norm
   ```
 Run your test again (`rspec spec/presenters/hyrax/image_presenter_spec.rb`)
 
-### **Hurray! Failure! Just what we wanted!**
+### **Hurray! A different Failure! Just what we wanted!**
 
 ```
-     Failure/Error: delegate :year, to: :solr_document
+    Failure/Error: expect(solr_document).to receive(:year)
+       #<SolrDocument:0x0000565405bc6470 ...> does not implement: year
 
-     NoMethodError:
-       undefined method `year' for #<SolrDocument:0x000000000c855028>
 ```
 
 ### Discussion
@@ -172,12 +180,9 @@ Run your test again (`rspec spec/presenters/hyrax/image_presenter_spec.rb`)
 
 ----
 
-### Check out working branch
+> NOTE: If you've make experimental changes and want to get back to the code used at this point in the lesson, you can check the starting code out again using:  
+>`git reset --hard origin/add_new_metadata_field_2_mid`
 
-`git checkout add_new_metadata_field_2_mid`
-
-> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout add_new_metadata_field_2_mid`
 ### Add a field to view partial and solr
 
 #### Add your field to the solr index
