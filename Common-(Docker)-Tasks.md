@@ -4,6 +4,10 @@
     1. Type `cd ./ucla2019` to change directory to the root of your Rails application
     1. Type `docker-compose up`
 
+* Shut down Solr, Fedora, and Rails servers
+    1. In the terminal window where your servers are running, type ctrl-C
+    1. *Alternative:* In your main terminal window, in your project context, type `docker-compose down`.
+
 * Start a Bash session to your application container
     1. Type `cd ./ucla2019` to change directory to the root of your Rails application
     1. Type `docker-compose run web bash` to connect to a command prompt running in the application container
