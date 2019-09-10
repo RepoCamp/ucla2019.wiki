@@ -1,43 +1,50 @@
 ### Goals
   * [Write a feature spec for adding a Work](#write-a-feature-spec-for-adding-an-work)
   * [Add a metadata field](#add-a-metadata-field)
-    * [Add a new metadata field to our feature spec](#add-a-new-metadata-field-to-our-feature-spec)
+    * [Add a test describing our new field](#add-a-new-metadata-field-to-our-feature-spec)
     * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
     * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
   * [Pair exercise](#pair-exercise)
 
 ## Setup
 
+### Docker
+![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) If you're using Docker, make sure you've started your web-server and other containers.  If your application is already running at http://localhost:3000, you're good to go; otherwise, restart your docker containers:  
+`docker-compose up`  
+Keep this window open for the rest of the exercise to run the web, fedora, and solr containers.  
+
+Then, in a new terminal window, open a connection to the web container where your application is running:  
+`docker-compose run web bash`  
+This will give you a prompt similar to `root@4f4c473cab70:/ucla2019#`.  When you're using Docker, all the commands below should be entered at the `root@...#` prompt instead of your local `$` prompt.
+
 ### (OPTIONAL) Save your current changes
+   >If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
+   >`git checkout -b work_in_progress`  
+   >`git add .`  
+   >`git commit -m 'checkpoint before beginning first metadata lesson'`
 
-If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
-   ```bash
-   git checkout -b work_in_progress
-   git add .
-   git commit -m 'checkpoint before beginning first metadata lesson'
-   ```
-
-### Check out working branch
+### Check out the working branch
 
 `git checkout ci_setup`
 
-> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout ci_setup`
+> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you reset your git working tree by running:  
+`git reset --hard origin/ci_setup`
 
 ### Start test servers
 
-1. Start the development and test servers and keep them running:  
-`docker-compose up`
+1. ![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) If you're using Docker the development and test servers are already running and you can skip to the next step; otherwise,  
+If you're running in your local development environment, start your test instance of Fedora and Solr using  
+`bundle exec rake hydra:test_server`
 1. In your main terminal session, run your test suite  
-`docker-compose run web rspec spec`
+`rspec`
 1. You can run a single test like this  
-`docker-compose run web rspec spec/models/image_spec.rb:6`
+`rspec spec/models/image_spec.rb:6`
 
 ## Lesson
 
 ### Analyze a feature spec for adding a Work
 
-1. The Hyrax work generator creates a default feature test for each work type you create.  As part of the setup for this tutorial, we already [ran the generator to create an Image work type](Building-from-Scratch#steps) (see Step 9).  This feature test can be found in [`spec/features/create_image_spec.rb`](/RepoCamp/ucla2019/blob/ci_setup/spec/features/create_image_spec.rb). We've copied the most relevant part below:  
+1. The Hyrax work generator creates a default feature test for each work type you create.  As part of the setup for this tutorial, we already ran the generator to create an Image work type (see [[Building from Scratch#Steps]] step 9).  This feature test can be found in [`spec/features/create_image_spec.rb`](/RepoCamp/ucla2019/blob/ci_setup/spec/features/create_image_spec.rb). We've copied the most relevant part below:  
 
     ```rails
     scenario do
@@ -80,12 +87,12 @@ If you have changes in your current branch -- you can check on this via `git sta
 1. This feature test interacts with the browser. Try to complete each step of the feature test manually in your browser. Do you think this test should pass?
 1. Run your test suite:
     ```bash
-    docker-compose run web rspec spec
+    rspec spec
     ```
     OR
     Run your feature test all by itself:  
     ```bash
-    docker-compose run web rspec spec/features/create_image_spec.rb
+    rspec spec/features/create_image_spec.rb
     ```
 
 ### Add a metadata field
@@ -93,18 +100,15 @@ If you have changes in your current branch -- you can check on this via `git sta
 An Image, in addition to title, creator, keyword, and the metadata fields that are common to all Hyrax objects, also has some Image specific metadata we'd like to track. For our image, we want to save the year, size (original physical dimensions), and latitude and longitude if they are available. Because Fedora 4 stores content as linked data, we need both the name of the field we want to add, and the linked data predicate we want to use to store it. In this example, we're going to add:
 
   * year: http://www.europeana.eu/schemas/edm/year (RDF::Vocab::EDM.year)
-  * extent: http://purl.org/dc/terms/extent (RDF::Vocab::DC.extent)
-  * latitude:  http://www.w3.org/2003/12/exif/ns#gpsLatitude (RDF::Vocab::EXIF.gpsLatitude)
-  * longitude: http://www.w3.org/2003/12/exif/ns#gpsLongitude (RDF::Vocab::EXIF.gpsLongitude)
 
 #### Add a new metadata field to our feature spec
 
-  1. Add these lines to `spec/features/create_image_spec.rb` after the copyright selection (~line 54):
+  1. We'll start by adding a test that describes how we expect the new field for **year** to work.  Use your favorite text editor to open `spec/features/create_image_spec.rb` and add these lines after the copyright selection (~line 54):
   ```ruby
   click_link("Additional fields")
   fill_in "Year", with: "2005"
   ```
-  2. Run your test suite again. It will fail with the error:
+  2. Run your test suite again using `rspec`. It will fail with the error:
   ```sh
   $ rspec spec/features/create_image_spec.rb
 
@@ -157,14 +161,14 @@ Whether the Image model has a year field.
     end
   ```
 
-  2. Run your Image spec again (`docker-compose run web rspec spec/models/image_spec.rb`) . Now you have three failing tests! Our unit tests are failing with an error something like `NoMethodError: undefined method 'year'`  
+  2. Run your Image spec again (`rspec spec/models/image_spec.rb`) . Now you have three failing tests! Our unit tests are failing with an error something like `NoMethodError: undefined method 'year'`  
 
   3. Edit `app/models/image.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
   ```ruby
   property :year, predicate: "http://www.europeana.eu/schemas/edm/year"
   ```
 
-  4. Run your Image spec again (`docker-compose run web rspec spec/models/image_spec.rb`). Now your unit test should pass. However, your feature test (`docker-compose run web rspec spec/features/create_image_spec.rb`) is still failing.
+  4. Run your Image spec again (`rspec spec/models/image_spec.rb`). Now your unit test should pass. However, your feature test (`rspec spec/features/create_image_spec.rb`) is still failing.
 
 #### Add a new metadata field to our form
 
@@ -190,11 +194,15 @@ At this point, our Image model has the field we want to add but that field isn't
   ```ruby
   self.terms += [:year]
   ```
-  4. Run your test suite again (`docker-compose run web rspec spec`) and all your tests, including your feature test, should now pass.
+  4. Run your test suite again (`rspec spec`) and all your tests, including your feature test, should now pass.
 
 ### Pair exercise (time allowing)
 
-Add an additional metadata field to the form. Be sure to include feature and unit tests.
+Add an additional metadata field to the form. Be sure to include feature and unit tests.  Here's some typical fields we see folks adding to their model:
+
+  * extent: http://purl.org/dc/terms/extent (RDF::Vocab::DC.extent)
+  * latitude:  http://www.w3.org/2003/12/exif/ns#gpsLatitude (RDF::Vocab::EXIF.gpsLatitude)
+  * longitude: http://www.w3.org/2003/12/exif/ns#gpsLongitude (RDF::Vocab::EXIF.gpsLongitude)
 
 **For discussion:**
 
