@@ -12,28 +12,26 @@
 
 ## Setup
 
+If your continuing immediately from a previous exercise and the application is already running at http://localhost:3000, you're good to go; otherwise, restart the services that run your application.  Use the same steps as in [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests)
+
 ### (OPTIONAL) Save your current changes
-
-If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):
-
- * `git checkout -b metadata_lesson_2_start`
- * `git add .`
- * `git commit -m 'checkpoint before beginning second metadata lesson'`
+   >If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
+   >`git checkout -b work_in_progress_2`  
+   >`git add .`  
+   >`git commit -m 'checkpoint before beginning second metadata lesson'`
 
 ### Check out working branch
 
 `git checkout add_new_metadata_field_1`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout add_new_metadata_field_1`
+>`git reset --hard origin/add_new_metadata_field_1`
 
-### Start up test servers
+## Lesson
 
-Same as in [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests).
+### Add the field to the show view
 
-## Add the field to the show view
-
-In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests), we added functionality for new fields when creating a new Image. For part two, we're going focus on displaying an Image.
+In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests), we added functionality for new fields when creating a new Image. For part two, we're going focus on displaying the new fields when viewing an Image.
 
 ### Add a Show feature test
 
@@ -67,7 +65,7 @@ In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests
   end
   ```
 
-  2. Run your test suite (`docker-compose run web rspec spec` or `docker-compose run web rspec spec/features/show_image_spec.rb`). Everything should pass.
+  2. Run your test suite (`rspec spec` or `rspec spec/features/show_image_spec.rb`). Everything should pass.
 
 ### Add the new metadata field to your show feature
 
@@ -76,7 +74,7 @@ In [part one of this tutorial](Add-a-metadata-field,-with-feature-and-unit-tests
          `let(:year) { ['2010'] }`
       1. In the Image.create block: `year: year`
       1. In the expectations: `expect(page).to have_content image.year.first`
-  2. Run your test again (`docker-compose run web rspec spec/features/show_image_spec.rb`). It should fail with the
+  2. Run your test again (`rspec spec/features/show_image_spec.rb`). It should fail with the
   message `Failure/Error: expect(page).to have_content image.year.first`.
 
 This tells us that our test setup ran successfully (an Image was created with a year field) but the show page doesn't display that field yet.
@@ -142,7 +140,7 @@ RSpec.describe Hyrax::ImagePresenter do
   end
 end
   ```
-  3. Run your test (`docker-compose run web rspec spec/presenters/hyrax/image_presenter_spec.rb`). It will fail with the message
+  3. Run your test (`rspec spec/presenters/hyrax/image_presenter_spec.rb`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:year).to(:solr_document) }`
   4. Add this line to your app/presenters/hyrax/image_presenter.rb file:
   ```ruby
@@ -151,7 +149,7 @@ end
 
 #### Use our custom presenter
 
-In order to use our custom presenter, our Image class has to know about it. Normally, you would have to manually add the custom presenter to the relevant controller, in this case `app/controllers/hyrax/images_controller.rb`. However, Hyrax did this for you when you ran the work type generator. Open the `app/controllers/hyrax/images_controller.rb` file and note that it is configured to use Hyrax::ImagePresenter.
+In order to use our custom presenter, our Image class has to know about it. Normally, you would have to manually add the custom presenter to the relevant controller, in this case `app/controllers/hyrax/images_controller.rb`. However, Hyrax did this for you when you ran the work type generator. Open the `app/controllers/hyrax/images_controller.rb` file and note that it is already configured to use Hyrax::ImagePresenter.
   ```ruby
     self.show_presenter = Hyrax::ImagePresenter
   ```
@@ -198,7 +196,7 @@ In order to use our custom presenter, our Image class has to know about it. Norm
       self[Solrizer.solr_name('year')]
     end
   ```
-Now `docker-compose run web rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
+Now `rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
 
 #### Add the field to the view partial
 
@@ -207,7 +205,7 @@ Now `docker-compose run web rspec spec/presenters/hyrax/image_presenter_spec.rb`
   ```
     <%= presenter.attribute_to_html(:year) %>
   ```
-  3. Run your test suite again (`docker-compose run web rspec`) and your feature test should now pass (`docker-compose run web rspec spec/features/show_image_spec.rb`)
+  3. Run your test suite again (`rspec`) and your feature test should now pass (i.e. `rspec spec/features/show_image_spec.rb`)
 
 
 **Note:**
