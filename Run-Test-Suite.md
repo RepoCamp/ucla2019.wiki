@@ -43,16 +43,20 @@ Look at the file in `lib/tasks/ci.rake`. What is it doing? What does CI mean?
 ## Run the test suite
 
 ### Option One: keep test servers running in the background
-*This is useful if you want to run single tests, or run tests often and don't want the overhead of starting Solr and Fedora each time*
-1. `docker-compose up` spins up both test and development servers.
-1. In your main terminal session, run your test suite  
-`docker-compose run web rspec spec`
-1. You can run a single test like this  
-`docker-compose run web rspec spec/models/image_spec.rb:6`
+![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) 
+*We'll use this strategy when using Docker and already took care of it in the lesson setup. This is useful if you want to run single tests, or run tests often and don't want the overhead of starting Solr and Fedora each time*
 
 ### Option Two: start servers as needed
 *This is useful with continuous integration (CI) services like [TravisCI](https://travis-ci.org)*
 We won't be doing this one in class. We are instead relying on docker to keep test instances of solr and fedora running for us.
+
+### Run Some Tests
+1. In your main terminal session, run your test suite  
+`rspec spec`
+1. You can run just the tests (examples) in a single spec file like this  
+`rspec spec/models/image_spec.rb`
+1. You can run a single test (example) like this  
+`rspec spec/models/image_spec.rb:6`
 
 ## For discussion
 
