@@ -153,8 +153,9 @@ In order to use our custom presenter, our Image class has to know about it. Norm
   ```ruby
     self.show_presenter = Hyrax::ImagePresenter
   ```
+Run your test again (`rspec spec/presenters/hyrax/image_presenter_spec.rb`)
 
-### **Run your test again -- Hurray! Failure! Just what we wanted!**
+### **Hurray! Failure! Just what we wanted!**
 
 ```
      Failure/Error: delegate :year, to: :solr_document
