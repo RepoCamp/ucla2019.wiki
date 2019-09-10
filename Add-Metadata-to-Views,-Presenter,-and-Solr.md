@@ -27,7 +27,7 @@ If your continuing immediately from a previous exercise and the application is a
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
 >`git reset --hard origin/add_new_metadata_field_1`
 
-## Lesson
+## LESSON: Display the field on the item view
 
 ### Add the field to the show view
 
