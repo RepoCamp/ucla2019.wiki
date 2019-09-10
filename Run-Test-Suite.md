@@ -5,25 +5,27 @@
 
 ## Lesson Setup
 
+If your continuing immediately from a previous exercise and the application is already running at http://localhost:3000, you're good to go; otherwise, restart the services that run your application:
+
+![Docker Note](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/docker_icon_tiny.png?raw=true) Open two separate terminal windows or tabs: in the first, start Fedora, Solr, and your Rails server.  In the second, open a Bash prompt to your rails server.  See [[Common (Docker) Tasks]] for detailed instructions.  When you're using Docker, all the commands below should be entered at the `root@...#` prompt in the Bash window instead of your local `$` prompt.  For the exercises, you should always have two terminal session running:  one where your development and test servers are running; another has your main Bash window where you will run the lesson commands from the `#` prompt.
+
+![Local Development](https://github.com/RepoCamp/ucla2019/blob/master/app/assets/images/laptop_icon_tiny.png?raw=true) If you're not running Docker, open three separate terminal windows.  In the first, launch your development servers using `rails hydra:server`; in the second, launch your test servers using `rails hydra:test_server`, use the main terminal window to execute the commands below from the `$` prompt.
+
 ### (OPTIONAL) Save your current changes
+   >If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
+   >`git checkout -b work_in_progress`  
+   >`git add .`  
+   >`git commit -m 'checkpoint before beginning first metadata lesson'`
 
-If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):  
-   ```bash
-   git checkout -b work_in_progress
-   git add .
-   git commit -m 'checkpoint before beginning first metadata lesson'
-   ```
+### Check out the working branch
 
-### Check out working branch
-
-`git checkout ci_setup`  
+`git checkout ci_setup`
 If you're interested in the changes made to set up for this lesson from the state of the repository at the end of the "Hyrax Stack Walkthrough" lesson, see [this commit](https://github.com/RepoCamp/ucla2019/commit/fbd3d44276ac73d2fbb3d63e323c2e4af94e29ec).
 
-> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout ci_setup`
+> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you reset your git working tree by running:  
+>`git reset --hard origin/ci_setup`
 
-
-## Set up RSpec
+## LESSON: Set up RSpec
 
 In this workshop, we're going to follow the practices recommended by [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development). That means we're going to be writing automated tests for each new feature we develop. In order to do that, we first need to set up an automated test suite.
 
