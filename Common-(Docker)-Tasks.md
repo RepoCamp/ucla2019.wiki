@@ -1,14 +1,18 @@
 ## Spin up servers
 
 * Start Solr, Fedora, and Rails servers
-    1. Type `cd /ucla2019` to change directory to the root of your Rails application
-    1. Type `docker-compose run web rails db:setup`
+    1. Type `cd ./ucla2019` to change directory to the root of your Rails application
     1. Type `docker-compose up`
 
+* Start a Bash session to your application container
+    1. Type `cd ./ucla2019` to change directory to the root of your Rails application
+    1. Type `docker-compose run web bash` to connect to a command prompt running in the application container
+    1. Type `exit` when you're done to return to to your local system
+
 * Start a Rails console
-    1. Type `cd /ucla2019` to change directory to the root of your Rails application
+    1. Type `cd ./ucla2019` to change directory to the root of your Rails application
     1. Type `docker-compose run web rails console` to enter the console (or `rails c` for shorthand)
-    1. Type `exit` when you're done to return to the command line
+    1. Type `exit` when you're done to return to your local system
 
 ## Common error fixes
 
