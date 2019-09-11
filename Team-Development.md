@@ -33,6 +33,7 @@
   * Enable full text indexing
   * Add a cinematographer field - http://id.loc.gov/vocabulary/relators/cng.html 
   * Add a new facet (browse) field
+  * Display the year [in words](https://github.com/markburns/numbers_in_words) or roman numerals...
   * Customize which fields are searched
   * Customize notification messages
   * Configure two-step [mediated deposit](https://github.com/samvera/hyrax/wiki/Mediated-Deposit-Workflow)
