@@ -30,6 +30,7 @@
   * Set up an ETD work type (see Mahonia, Laevigata, Alexandria models)
   * Add [autocomplete](https://github.com/samvera/hyrax/wiki/Autocomplete-in-Hyrax) or autosuggest to a field
   * Add a simple CSV importer
+  * Facet on the first letter of the creator/author's last name
   * Enable full text indexing
   * Add a cinematographer field - http://id.loc.gov/vocabulary/relators/cng.html 
   * Add a new facet (browse) field
@@ -39,6 +40,7 @@
   * Configure two-step [mediated deposit](https://github.com/samvera/hyrax/wiki/Mediated-Deposit-Workflow)
   * Configure Hydra Role management to [support admins](https://github.com/samvera/hyrax/wiki/Making-Admin-Users-in-Hyrax)
   * Use config/role_map.yml to set up an administrator
+  * Add [X-Ray](https://github.com/brentd/xray-rails) to your development environment
   * Add a Blurb Writer field - http://id.loc.gov/vocabulary/relators/blw.html
   * Add deployment scripting ( [main website](https://github.com/capistrano/capistrano/blob/master/README.md) | [DCE recipe](https://curationexperts.github.io/ansible-samvera/capification.html) )
   * Set up Travis-CI for your test suite
