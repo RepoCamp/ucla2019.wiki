@@ -63,7 +63,7 @@ This guide walks you through the steps to set up a template-generated instance o
     In each new terminal session
     ```shell
     cd /ucla2019
-    solr_wrapper
+    redis-server
     ```
     ```shell
     cd /ucla2019
