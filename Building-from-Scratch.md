@@ -18,7 +18,7 @@ This guide walks you through the steps to set up a template-generated instance o
     >1. Add `gem 'hyrax', '3.0.0-beta1'` to your Gemfile
     >1. `bundle install`
     >1. `rails generate hyrax:install -f`
-    >1. `bundle install` _instally newly added dependencies from Hyrax_
+    >1. `bundle install` to install newly added dependencies from Hyrax
     >1. `rails db:migrate`
     >1. `rails 'hyrax:default_collection_types:create'`
 
